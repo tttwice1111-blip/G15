@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的網頁</title>
+  
+  <style>
+    /* ===== 消除瀏覽器預設白邊，並加入背景圖片 ===== */
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url("WyQW6RAWwA.jpg"); /* 記得換上你的背景圖 */
+      background-size: cover;       
+      background-position: center;  
+      background-repeat: no-repeat; 
+      background-attachment: fixed; 
+      padding-top: 80px;
+    }
+
+    /* ===== 頂部導覽列樣式 ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between; 
+      align-items: center;           
+      padding: 15px 20px;            
+      background-color: rgba(216, 192, 146, 0.5); 
+      
+      position: fixed;       /* 固定位置 */
+      top: 0;                /* 貼齊頂部 */
+      left: 0;               /* 貼齊左側 */
+      width: 100%;           /* 寬度撐滿 */
+      z-index: 999;          /* 確保蓋在最上層不被擋住 */
+      box-sizing: border-box;/* 防止寬度爆出去 */
+
+    }
+
+    .nav-logo img {
+      height: 40px;                  
+      width: auto;
+      display: block;
+    }
+
+    .hamburger-menu {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;                      
+    }
+
+    .hamburger-menu span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background-color: #333333;     
+      border-radius: 2px;
+    }
+
+    div img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ===== 調整標題與文字 ===== */
+    h2 {
+      padding: 0 15px;
+      margin-top: 40px;              
+      margin-bottom: 15px;
+      text-align: center;    
+      font-size: 64px;               
+      font-weight: bold;
+      color: #000000;                
+    }
+
+    .content {
+      margin-bottom: 30px;
+      padding: 0 15px;      
+      text-align: center;    
+    }
+
+    .content p {
+      font-size: 25px;               
+      margin: 8px 0;      
+      font-weight: bold;           
+      color: #000000;                
+    }
+
+        h3 {
+      padding: 0 15px;
+      margin-top: 40px;              
+      margin-bottom: 15px;
+      text-align: center;    
+      font-size: 64px;               
+      font-weight: bold;
+      color: #000000;                
+    }
+
+        h4 {
+      padding: 0 15px;
+      margin-top: 40px;              
+      margin-bottom: 15px;
+      text-align: center;    
+      font-size: 64px;               
+      font-weight: bold;
+      color: #000000;                
+    }
+
+    /* ===== 上方 5 張圖的自動輪播區塊 ===== */
+    .slider-container {
+      width: 100%;
+      overflow: hidden;              /* 隱藏超出的圖片 */
+      margin-bottom: 20px;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    .slider-content {
+      display: flex;
+      width: max-content;            
+      gap: 15px;                     
+      /* 設定往左跑的動畫，15s是速度，可自行調整 */
+      animation: scrollLeft 15s linear infinite; 
+    }
+
+    /* 滑鼠移過去時暫停 */
+    .slider-container:hover .slider-content {
+      animation-play-state: paused;
+    }
+
+    .slider-content img {
+      width: 300px;                  /* 維持你原本設定的 300px 寬度 */
+      height: auto;                   
+      display: block;
+      border-radius: 8px;            /* 可選：加點圓角比較好看 */
+      object-fit: contain; /* 保持比例，並將圖片完整放入容器中，不裁切，留白 */
+    }
+
+
+    /* 影片樣式控制 */
+    .video-container {
+      margin-top: 40px;      
+      margin-bottom: 40px;   
+      text-align: center;    
+      padding: 0 15px;
+    }
+
+    .video-container iframe {
+      width: 100%;           
+      max-width: 800px;      
+      height: auto;          
+      aspect-ratio: 16 / 9;  
+      border: none;          
+    }
+
+    /* ===== 新增：自動向左滾動圖片牆 (跑馬燈) ===== */
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;              /* 隱藏超出的圖片 */
+      margin-bottom: 60px;           /* 距離底部的間距 */
+      padding: 20px 0;
+      background-color: rgba(255, 255, 255, 0.5); /* 可選：加個半透明底色讓圖片更突出 */
+    }
+
+    .marquee-content {
+      display: flex;
+      width: max-content;            /* 讓寬度能包容裡面所有的圖片 */
+      gap: 15px;                     /* 每張圖片的間距 */
+      /* 動畫名稱、時間長度、線性(均速)、無限循環 */
+      animation: scrollLeft 25s linear infinite; 
+    }
+
+    /* 滑鼠游標移過去時，暫停輪播讓使用者看清楚 */
+    .marquee-container:hover .marquee-content {
+      animation-play-state: paused;
+    }
+
+    .marquee-content img {
+      height: 250px;                 /* 統一把圖片高度設定為 250px 比較整齊，可自行修改 */
+      width: auto;                   /* 寬度隨高度等比例縮放 */
+      display: block;
+      border-radius: 8px;            /* 可選：稍微加一點圓角 */
+    }
+
+    /* 定義向左跑的動畫 */
+    @keyframes scrollLeft {
+      0% {
+        transform: translateX(0);    /* 起點 */
+      }
+      100% {
+        transform: translateX(-50%); /* 終點：向左移動一半的距離(因為我們放了兩組一模一樣的圖) */
+      }
+    }
+
+    /* ===== 加入平滑捲動效果 ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ===== 修改 h3 避免跳轉時被頂部導覽列擋住 ===== */
+    h3 {
+      padding: 0 15px;
+      margin-top: 40px;              
+      margin-bottom: 15px;
+      text-align: center;    
+      font-size: 64px;               
+      font-weight: bold;
+      color: #000000;                
+      scroll-margin-top: 90px; /* 新增這行：預留導覽列的高度空間 */
+    }
+
+    /* ===== 漢堡選單的下拉內容樣式 ===== */
+    .nav-menu {
+      display: none;         /* 預設隱藏 */
+      flex-direction: column;
+      position: absolute;
+      top: 70px;             /* 距離頂部的位置，依導覽列高度調整 */
+      right: 20px;           /* 貼近右側 */
+      background-color: rgba(216, 192, 146, 0.95); /* 稍微不透明一點的背景色 */
+      border-radius: 8px;
+      padding: 10px 0;
+      margin: 0;
+      list-style: none;      /* 去除清單的點點 */
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* 加一點陰影更有立體感 */
+    }
+
+    /* 透過 JS 加入 .active 才會顯示出來 */
+    .nav-menu.active {
+      display: flex; 
+    }
+
+    .nav-menu li {
+      text-align: center;
+    }
+
+    .nav-menu a {
+      display: block;
+      padding: 15px 40px;
+      text-decoration: none; /* 去除超連結底線 */
+      color: #000000;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    /* 滑鼠游標移過去時的變色效果 */
+    .nav-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="寄生政大.png" alt="回首頁標題圖片">
+  </a>
+  
+  <ul class="nav-menu">
+    <li><a href="#trailer">預告片</a></li>
+    <li><a href="#portfolio">過往作品集</a></li>
+  </ul>
+  <button class="hamburger-menu" aria-label="選單">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<h2>寄生政大</h2>
+<div class="content" id="text">
+  <p>廖健瑜 陳芸巧 李亮卉</p>
+  <p>我十伍誰</p>
+</div>
+
+<div style="text-align: center; margin-bottom: 40px; padding: 0 15px;">
+  <img src="12345.png" alt="預告片上方圖片" style="max-width: 100%; width: 800px; height: auto; border-radius: 8px;">
+</div>
+
+<h3 id="trailer">預告片</h3>
+<div class="video-container">
+  <iframe width="400" height="215" src="https://www.youtube.com/embed/j1TTQREaZMg?si=YcGtr46caCUBF9JI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+<h3>劇照</h3>
+<div class="slider-container">
+  <div class="slider-content">
+    <img src="IMG_3274.jpg" alt="圖1">
+    <img src="IMG_3275.jpg" alt="圖2">
+    <img src="IMG_3277.jpg" alt="圖3">
+    <img src="IMG_3278.jpg" alt="圖4">
+    <img src="IMG_3279.jpg" alt="圖5">
+    
+    <img src="IMG_3274.jpg" alt="圖1">
+    <img src="IMG_3275.jpg" alt="圖2">
+    <img src="IMG_3277.jpg" alt="圖3">
+    <img src="IMG_3278.jpg" alt="圖4">
+    <img src="IMG_3279.jpg" alt="圖5">
+  </div>
+</div>
+
+<h3 id="portfolio">過往作品集</h3>
+
+<div class="video-container">
+  <!-- controls 屬性會顯示播放、暫停、音量等控制列 -->
+    <iframe src="https://drive.google.com/file/d/1qh0JdNUXlKUJqCUQ0cXMuTn5FtGiUndk/preview" width="640" height="360" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+  </video>
+</div>
+
+<div class="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/ztbc-kWsWes?si=2_xV97ONdowRmYcu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+<div class="video-container">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zoD7lz-gPIA?si=1_E7eMxhdDXDRsUQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </video>
+</div>
+
+<div class="marquee-container">
+  <div class="marquee-content">
+    <img src="1.png" alt="展示圖1">
+    <img src="2.jpeg" alt="展示圖2">
+    <img src="3.jpeg" alt="展示圖3">
+    <img src="4.jpeg" alt="展示圖4">
+    <img src="5.png" alt="展示圖5">
+    <img src="6.jpeg" alt="展示圖6">
+    <img src="7.jpeg" alt="展示圖7">
+    <img src="8.png" alt="展示圖8">
+    <img src="9.jpeg" alt="展示圖9">
+
+    <img src="1.png" alt="展示圖1">
+    <img src="2.jpeg" alt="展示圖2">
+    <img src="3.jpeg" alt="展示圖3">
+    <img src="4.jpeg" alt="展示圖4">
+    <img src="5.png" alt="展示圖5">
+    <img src="6.jpeg" alt="展示圖6">
+    <img src="7.jpeg" alt="展示圖7">
+    <img src="8.png" alt="展示圖8">
+    <img src="9.jpeg" alt="展示圖9">
+  </div>
+</div>
+
+
+<script>
+    const hamburger = document.querySelector(".hamburger-menu");
+    const navMenu = document.querySelector(".nav-menu");
+    const navLinks = document.querySelectorAll(".nav-menu a");
+
+    // 當點擊漢堡按鈕時，打開或關閉選單
+    hamburger.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+    });
+
+    // 當點擊選單裡面的任何一個連結後，自動把選單收起來
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+      });
+    });
+  </script>
+</body>
+</html>
